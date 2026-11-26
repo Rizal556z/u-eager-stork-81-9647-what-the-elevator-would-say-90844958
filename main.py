@@ -16,6 +16,8 @@ OUTPUT_PATH = "/output/entry.txt"
 
 def main():
     # Gate checks on the entry itself before writing.
+    # Each check names the failing value so a bad entry is diagnosable
+    # from the error alone, without re-reading the competition rules.
     assert 1 <= len(ENTRY) <= 120, f"entry is {len(ENTRY)} chars, must be 1-120"
     assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be exactly one line"
     assert ENTRY == ENTRY.strip(), "entry must have no leading/trailing whitespace"
